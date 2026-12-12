@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SadakSahayak · Roadside Voice Claim</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>SadakSahayak</h1>
+          <p class="subtitle">Gnani Prisma · Evon · Timbre</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="statusBadge" class="badge badge-collecting">COLLECTING</span>
+        <button id="resetBtn" class="btn-ghost" title="Start New Claim">New</button>
+      </div>
+    </header>
+
+    <div id="injuryBanner" class="injury-banner hidden" role="alert">
+      <strong>EMERGENCY — CALL 112 FIRST</strong>
+      <p>Someone is hurt. Please call <strong>112</strong> immediately for medical help. Your claim is paused safely.</p>
+    </div>
+
+    <main class="main-content">
+      <section class="claim-card" aria-label="Structured Claim Record">
+        <div class="card-header">
+          <h2>Claim Record (Synthetic)</h2>
+          <span id="progressText" class="progress-text">0 / 7 fields</span>
+        </div>
+        <div class="claim-grid" id="claimGrid">
+          <div class="field-item" data-field="policy_number">
+            <span class="field-label">Policy Number</span>
+            <span class="field-value empty" id="val-policy_number">—</span>
+          </div>
+          <div class="field-item" data-field="vehicle_number">
+            <span class="field-label">Vehicle Number</span>
+            <span class="field-value empty" id="val-vehicle_number">—</span>
+          </div>
+          <div class="field-item" data-field="date_time">
+            <span class="field-label">Date &amp; Time</span>
+            <span class="field-value empty" id="val-date_time">—</span>
+          </div>
+          <div class="field-item" data-field="location">
+            <span class="field-label">Location</span>
+            <span class="field-value empty" id="val-location">—</span>
+          </div>
+          <div class="field-item full-width" data-field="damaged_parts">
+            <span class="field-label">Damaged Parts</span>
+            <span class="field-value empty" id="val-damaged_parts">—</span>
+          </div>
+          <div class="field-item" data-field="third_party_involved">
+            <span class="field-label">Third Party</span>
+            <span class="field-value empty" id="val-third_party_involved">—</span>
+          </div>
+          <div class="field-item" data-field="anyone_hurt">
+            <span class="field-label">Anyone Hurt?</span>
+            <span class="field-value empty" id="val-anyone_hurt">—</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="transcript-box" id="chatLog" aria-label="Voice Conversation">
+        <div class="msg msg-agent">
+          <div class="msg-bubble">
+            Namaste! Main SadakSahayak hoon. Aapka accident claim voice se file karunga. Kya hua aur kya koi injured hai?
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ptt-dock">
+      <div id="liveTranscript" class="live-transcript">Hold button to speak (any language / code-mix)...</div>
+      <div class="ptt-controls">
+        <button id="pttBtn" class="ptt-btn" aria-label="Hold to Talk">
+          <span class="ptt-ring"></span>
+          <span class="ptt-icon">🎙️</span>
+          <span class="ptt-label" id="pttLabel">HOLD TO SPEAK</span>
+        </button>
+      </div>
+      <p class="guardrail-note">Synthetic policies &amp; vehicles only · No typing required</p>
+    </footer>
+  </div>
+
+  <audio id="ttsAudio" playsinline></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>
